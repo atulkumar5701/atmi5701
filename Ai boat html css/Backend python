@@ -1,0 +1,24 @@
+from flask import Flask, request, jsonify
+app = Flask(__name__)
+
+# Simple rule-based persona chatbot (replace this with trained model logic)
+def get_bot_reply(user_message):
+    # This is a simple example. You can expand by training on Instagram chats.
+    lowercase_msg = user_message.lower()
+    if "hello" in lowercase_msg or "hi" in lowercase_msg:
+        return "Hey there! How can I help you today?"
+    elif "how are you" in lowercase_msg:
+        return "I'm doing great, thanks for asking! What about you?"
+    elif "your name" in lowercase_msg:
+        return "I'm your personal AI, here to chat like you."
+    else:
+        return "Sorry, I don't know how to respond to that yet."
+
+@app.route('/chat', methods=['POST'])
+def chat():
+    user_msg = request.json.get("message")
+    reply = get_bot_reply(user_msg)
+    return jsonify({"reply": reply})
+
+if __name__ == "__main__":
+    app.run(debug=True)
